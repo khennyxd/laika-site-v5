@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laika — Consultoria Técnica de Negócios</title>
+  <meta name="description" content="Laika — consultoria técnica especializada em websites institucionais, sistemas internos e software sob medida para empresas que precisam de eficiência real.">
+  <meta name="keywords" content="consultoria técnica, websites institucionais, sistemas internos, software sob medida, automação, Moçambique">
+  <meta property="og:title" content="Laika — Consultoria Técnica de Negócios">
+  <meta property="og:description" content="Sistemas, websites e software sob medida para empresas que precisam de eficiência real.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://laika.co.mz">
+  <meta property="og:image" content="https://laika.co.mz/images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://laika.co.mz">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ─── BACKGROUNDS ─── -->
+<div class="wave-bg">
+  <svg class="wave-svg" viewBox="0 0 1440 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path fill="white" d="M0,200L60,210C120,220,240,240,360,235C480,230,600,200,720,185C840,170,960,175,1080,195C1200,215,1320,250,1380,265L1440,280L1440,420L1392,420C1344,420,1248,420,1152,420C1056,420,960,420,864,420C768,420,672,420,576,420C480,420,384,420,288,420C192,420,96,420,48,420L0,420Z"/>
+  </svg>
+  <svg class="wave-svg2" viewBox="0 0 1440 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path fill="white" d="M0,260L80,245C160,230,320,200,480,195C640,190,800,215,960,225C1120,235,1280,225,1360,220L1440,215L1440,420L1360,420C1280,420,1120,420,960,420C800,420,640,420,480,420C320,420,160,420,80,420L0,420Z"/>
+  </svg>
+</div>
+<div class="corner-grad corner-grad-tl"></div>
+<div class="corner-grad corner-grad-br"></div>
+<div class="corner-grad corner-grad-tr"></div>
+<canvas id="ambient-canvas"></canvas>
+
+
+<!-- ─── NAVBAR ─── -->
+<nav>
+  <img src="images/logo.png" alt="Laika" class="nav-logo-img">
+  <div class="nav-right">
+    <!-- Nav links always visible -->
+    <ul class="nav-links-inline" id="nav-links-inline">
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#processo">Processo</a></li>
+      <li><a href="#diferenciais">Diferenciais</a></li>
+      <li><a href="portfolio.html">Portfólio</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="https://wa.me/258876508691" target="_blank" class="nav-cta">Falar no WhatsApp</a></li>
+    </ul>
+    <!-- Language toggle -->
+    <div class="lang-toggle" id="lang-toggle">
+      <button class="lang-btn active" id="lang-pt" onclick="setLang('pt')">PT</button>
+      <button class="lang-btn" id="lang-en" onclick="setLang('en')">EN</button>
+    </div>
+    <!-- Mobile hamburger only -->
+    <div class="nav-hamburger" id="nav-hamburger" onclick="toggleMenu(this)">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+  <!-- Mobile dropdown -->
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#processo">Processo</a></li>
+    <li><a href="#diferenciais">Diferenciais</a></li>
+    <li><a href="portfolio.html">Portfólio</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="https://wa.me/258876508691" target="_blank" class="nav-cta">Falar no WhatsApp</a></li>
+  </ul>
+</nav>
+
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Consultoria técnica</p>
+    <h1>Os sistemas que levam o seu negócio <em class="em-blue">mais longe.</em></h1>
+    <p class="hero-sub">A Laika desenha e constrói os sistemas, websites e ferramentas que a sua empresa precisa para operar com mais eficiência — sem complicação técnica desnecessária.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/258876508691" target="_blank" class="btn-primary btn-wa-wave">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Falar no WhatsApp
+      </a>
+      <a href="#servicos" class="btn-ghost">Ver serviços →</a>
+    </div>
+    <p class="hero-meta">Fundada em 2026 &nbsp;|&nbsp; Sediada em Maputo</p>
+  </div>
+
+  <div class="hero-image">
+    <div class="hero-image-inner">
+      <div class="hero-img-grid">
+        <div class="hero-img-cell">
+          <span class="cell-label">Tempo Médio de Entrega</span>
+          <span class="cell-value">3-6 semanas</span>
+        </div>
+        <div class="hero-img-cell">
+          <span class="cell-label">Stack</span>
+          <span class="cell-value">100% próprio</span>
+        </div>
+        <div class="hero-img-cell">
+          <span class="cell-label">Suporte Pós-Entrega</span>
+          <span class="cell-value">Incluído</span>
+        </div>
+        <div class="hero-img-cell">
+          <span class="cell-label">Dependência de Terceiros</span>
+          <span class="cell-value">Zero</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ─── POR QUE A LAIKA ─── -->
+<section class="section-pad" id="sobre">
+  <div class="container">
+    <div class="why-inner">
+      <div class="why-left reveal" style="width:100%;max-width:100%;">
+        <span class="eyebrow" style="text-align:left;">Por que a Laika</span>
+        <h2 style="text-align:left;">Construímos o que a maioria das agências promete e nunca entrega.</h2>
+
+        <div style="margin-top:40px;display:flex;flex-direction:column;gap:20px;text-align:left;">
+          <div class="divider-blue-left" style="margin:0 0 8px 0;"></div>
+          <p>O nome vem da Laika, a primeira criatura a orbitar a Terra — a primeira a ir onde ninguém tinha ido. É essa a lógica com que trabalhamos: quando não existe uma solução pronta para o seu processo, construímos uma.</p>
+          <p>Não somos uma agência de marketing genérico. Somos uma consultoria técnica — desenhamos e construímos os websites, sistemas internos e software que uma empresa precisa para operar com menos fricção e mais controlo sobre o seu próprio negócio.</p>
+        </div>
+
+        <div class="why-logos-wrap" style="margin-top:40px;">
+          <div class="why-logos-track">
+            <span class="why-logo-item">Grupo Alora</span><span class="why-logo-sep"></span>
+            <span class="why-logo-item">TechPay</span><span class="why-logo-sep"></span>
+            <span class="why-logo-item">Clínica Vértice</span><span class="why-logo-sep"></span>
+            <span class="why-logo-item">Constru X</span><span class="why-logo-sep"></span>
+            <span class="why-logo-item">Rede Lumina</span><span class="why-logo-sep"></span>
+            <span class="why-logo-item">Grupo Alora</span><span class="why-logo-sep"></span>
+            <span class="why-logo-item">TechPay</span><span class="why-logo-sep"></span>
+            <span class="why-logo-item">Clínica Vértice</span><span class="why-logo-sep"></span>
+            <span class="why-logo-item">Constru X</span><span class="why-logo-sep"></span>
+            <span class="why-logo-item">Rede Lumina</span><span class="why-logo-sep"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ─── TAGLINE ─── -->
+<section class="tagline-section" id="diferenciais">
+  <div class="container">
+    <span class="eyebrow reveal">Para quem já não aceita menos que rigor técnico</span>
+    <h2 class="reveal reveal-delay-1">A consultoria técnica para negócios que querem <em class="em-blue">ir mais longe.</em></h2>
+    <p class="reveal reveal-delay-2" style="margin-top:0">A Laika existe para empresas que precisam de infraestrutura digital de verdade — não de mais uma campanha, mais um post, mais ruído. Sistemas que funcionam sozinhos e duram.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ─── SERVIÇOS ─── -->
+<section class="section-pad" id="servicos">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Serviços</span>
+      <h2>Uma arquitetura técnica completa.</h2>
+      <p>Cada serviço é desenhado para funcionar de forma integrada — da presença institucional à automação interna. Não vendemos peças soltas. Instalamos sistemas.</p>
+    </div>
+    <div class="cards-outer-wrap">
+      <div class="cards-bg-card"></div>
+      <div class="services-grid">
+        <div class="service-card service-card-dark reveal">
+          <p class="service-card-eyebrow">01 — Presença</p>
+          <h3>Website Institucional</h3>
+          <p>Sites desenhados para transmitir credibilidade e converter visitantes em contacto real. Arquitetura técnica sólida, carregamento rápido, sem enfeite desnecessário.</p>
+          <span class="service-card-num">01</span>
+        </div>
+        <div class="service-card service-card-dark reveal reveal-delay-1">
+          <p class="service-card-eyebrow">02 — Conversão</p>
+          <h3>Landing Pages</h3>
+          <p>Páginas criadas com foco total numa única ação — lançamento de produto, captação de leads ou apresentação de proposta técnica.</p>
+          <span class="service-card-num">02</span>
+        </div>
+        <div class="service-card service-card-dark reveal">
+          <p class="service-card-eyebrow">03 — Operação</p>
+          <h3>Sistemas Internos</h3>
+          <p>Portais de cliente, gestão de propostas, dashboards operacionais — ferramentas feitas à medida do processo real da sua empresa.</p>
+          <span class="service-card-num">03</span>
+        </div>
+        <div class="service-card service-card-dark reveal reveal-delay-1">
+          <p class="service-card-eyebrow">04 — Eficiência</p>
+          <h3>Automação &amp; Integrações</h3>
+          <p>O que hoje é feito manualmente ou em Excel, automatizado e ligado aos outros sistemas que a sua empresa já usa.</p>
+          <span class="service-card-num">04</span>
+        </div>
+        <div class="service-card service-card-dark service-card-center reveal">
+          <p class="service-card-eyebrow">05 — Estratégia</p>
+          <h3>Consultoria de Arquitetura Técnica</h3>
+          <p>Diagnóstico e planeamento antes de construir. Para empresas que precisam de decidir a estrutura certa antes de investir em desenvolvimento.</p>
+          <span class="service-card-num">05</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ─── CASES / PORTFÓLIO ─── -->
+<section class="section-pad" id="cases">
+  <div class="container">
+    <div class="section-header reveal left">
+      <span class="eyebrow">Cases</span>
+      <h2>Projetos que geraram resultado real.</h2>
+      <p>Alguns dos trabalhos que transformaram operações de negócio em máquinas de crescimento.</p>
+    </div>
+    <div class="cards-outer-wrap">
+      <div class="cards-bg-card"></div>
+      <div class="cases-grid">
+        <div class="case-card reveal">
+          <h3 style="text-align:left;">Grupo Alora</h3>
+          <p style="text-align:left;">Loja de moda com tráfego alto mas conversão abaixo de 2% — funil e páginas sem coerência estratégica.</p>
+          <div class="case-metrics">
+            <span class="case-metric"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="13" height="13"><path d="M2 12L6 7L9.5 10L14 4" stroke="#E08838" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>+127% conversão</span>
+            <span class="case-metric"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="13" height="13"><path d="M2 12L6 7L9.5 10L14 4" stroke="#E08838" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>MT 2.4M gerado</span>
+            <span class="case-metric"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="13" height="13"><path d="M2 12L6 7L9.5 10L14 4" stroke="#E08838" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>4.8x ROAS</span>
+          </div>
+          <p class="case-services">Tráfego Pago + Landing Pages + Funil de Vendas</p>
+          <span class="service-card-num">01</span>
+        </div>
+        <div class="case-card reveal reveal-delay-1">
+          <h3 style="text-align:left;">TechPay</h3>
+          <p style="text-align:left;">Plataforma B2B com ciclo de venda longo, sem automação de nutrição e alto custo de aquisição.</p>
+          <div class="case-metrics">
+            <span class="case-metric"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="13" height="13"><path d="M2 12L6 7L9.5 10L14 4" stroke="#E08838" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>-48% CAC</span>
+            <span class="case-metric"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="13" height="13"><path d="M2 12L6 7L9.5 10L14 4" stroke="#E08838" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>3.1x mais demos</span>
+            <span class="case-metric"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="13" height="13"><path d="M2 12L6 7L9.5 10L14 4" stroke="#E08838" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>ROI em 38 dias</span>
+          </div>
+          <p class="case-services">Funil de Vendas + Tráfego Pago + Website</p>
+          <span class="service-card-num">02</span>
+        </div>
+        <div class="case-card reveal">
+          <h3 style="text-align:left;">Clínica Vértice</h3>
+          <p style="text-align:left;">Clínica de estética com agenda ociosa e dependência total de indicações para aquisição de novos pacientes.</p>
+          <div class="case-metrics">
+            <span class="case-metric"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="13" height="13"><path d="M2 12L6 7L9.5 10L14 4" stroke="#E08838" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>+210 agendamentos/mês</span>
+            <span class="case-metric"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="13" height="13"><path d="M2 12L6 7L9.5 10L14 4" stroke="#E08838" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>5.2x ROAS</span>
+            <span class="case-metric"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="13" height="13"><path d="M2 12L6 7L9.5 10L14 4" stroke="#E08838" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Agenda cheia em 21 dias</span>
+          </div>
+          <p class="case-services">Tráfego Pago + Landing Pages + Branding</p>
+          <span class="service-card-num">03</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ─── RESULTADOS / STATS ─── -->
+<section class="section-pad">
+  <div class="container">
+
+    <div class="stats-ticker-wrap">
+      <div class="stats-ticker" style="animation-duration:14s;">
+        <div class="ticker-item"><span class="ticker-dot"></span><span class="ticker-num">Rigor</span><span class="ticker-label">Técnico</span></div>
+        <div class="ticker-item"><span class="ticker-dot"></span><span class="ticker-num">Zero</span><span class="ticker-label">Dependência de Terceiros</span></div>
+        <div class="ticker-item"><span class="ticker-dot"></span><span class="ticker-num">100%</span><span class="ticker-label">Suporte Incluído</span></div>
+        <div class="ticker-item"><span class="ticker-dot"></span><span class="ticker-num">Direta</span><span class="ticker-label">Comunicação</span></div>
+        <div class="ticker-item"><span class="ticker-dot"></span><span class="ticker-num">Duráveis</span><span class="ticker-label">Sistemas</span></div>
+        <div class="ticker-item"><span class="ticker-dot"></span><span class="ticker-num">Completa</span><span class="ticker-label">Documentação</span></div>
+        <div class="ticker-item"><span class="ticker-dot"></span><span class="ticker-num">Rigor</span><span class="ticker-label">Técnico</span></div>
+        <div class="ticker-item"><span class="ticker-dot"></span><span class="ticker-num">Zero</span><span class="ticker-label">Dependência de Terceiros</span></div>
+        <div class="ticker-item"><span class="ticker-dot"></span><span class="ticker-num">100%</span><span class="ticker-label">Suporte Incluído</span></div>
+        <div class="ticker-item"><span class="ticker-dot"></span><span class="ticker-num">Direta</span><span class="ticker-label">Comunicação</span></div>
+        <div class="ticker-item"><span class="ticker-dot"></span><span class="ticker-num">Duráveis</span><span class="ticker-label">Sistemas</span></div>
+        <div class="ticker-item"><span class="ticker-dot"></span><span class="ticker-num">Completa</span><span class="ticker-label">Documentação</span></div>
+      </div>
+    </div>
+
+    <div class="section-header reveal left">
+      <span class="eyebrow">Compromissos</span>
+      <h2>Sem números inflados. Só o que entregamos de facto.</h2>
+      <p>A Laika é nova como marca de consultoria técnica — por isso preferimos compromissos claros a estatísticas por inflar.</p>
+    </div>
+
+    <div class="numbers-grid">
+      <div class="number-cell reveal" style="text-align:left;">
+        <p class="number-cell-label">Tempo Médio de Entrega</p>
+        <p class="number-cell-value" style="justify-content:flex-start;">3-6 semanas</p>
+        <p class="number-cell-sub">Do diagnóstico à entrega, com comunicação constante.</p>
+      </div>
+      <div class="number-cell reveal reveal-delay-1" style="text-align:left;">
+        <p class="number-cell-label">Stack Próprio</p>
+        <p class="number-cell-value" style="justify-content:flex-start;">100%</p>
+        <p class="number-cell-sub">Sem plataformas fechadas nem licenças de terceiros.</p>
+      </div>
+      <div class="number-cell reveal reveal-delay-2" style="text-align:left;">
+        <p class="number-cell-label">Suporte Pós-Entrega</p>
+        <p class="number-cell-value" style="justify-content:flex-start;">Incluído</p>
+        <p class="number-cell-sub">Um sistema entregue e abandonado não serve a ninguém.</p>
+      </div>
+    </div>
+
+    <!-- CTA Strip — sem "Vagas limitadas" -->
+    <div class="stats-cta-strip reveal" style="margin-top:2px">
+      <div class="stats-cta-content">
+        <span class="stats-cta-eyebrow">Próximo passo</span>
+        <h2>Pronto para simplificar<br><em>a sua operação?</em></h2>
+      </div>
+      <div class="stats-cta-right">
+        <a href="https://wa.me/258876508691" target="_blank" class="btn-primary-glow">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ─── PROCESSO ─── -->
+<section class="section-pad" id="processo">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Processo</span>
+      <h2>Como construímos o seu sistema.</h2>
+      <p>Um processo estruturado e previsível. Sem burocracia, sem enrolação — clareza desde a primeira conversa.</p>
+    </div>
+    <div class="process-wrapper" id="process-wrapper">
+      <div class="process-connector">
+        <div class="process-connector-inner"></div>
+        <div class="process-dot process-dot-1"></div>
+        <div class="process-dot process-dot-2"></div>
+        <div class="process-dot process-dot-3"></div>
+        <div class="process-dot process-dot-4"></div>
+      </div>
+      <div class="process-steps" id="process-steps">
+        <div class="process-step reveal">
+          <p class="process-step-num">01</p>
+          <h3>Diagnóstico Técnico</h3>
+          <p>Analisamos o seu processo real — onde está a fricção, o que é manual, o que já existe e pode ser reaproveitado.</p>
+          <div class="process-step-line"></div>
+        </div>
+        <div class="process-step reveal reveal-delay-1">
+          <p class="process-step-num">02</p>
+          <h3>Arquitetura do Sistema</h3>
+          <p>Desenhamos a estrutura completa — website, sistema ou automação — antes de escrever uma linha de código.</p>
+          <div class="process-step-line"></div>
+        </div>
+        <div class="process-step reveal reveal-delay-2">
+          <p class="process-step-num">03</p>
+          <h3>Construção</h3>
+          <p>Implementamos com rigor e comunicação constante. Entregamos em semanas, não em meses.</p>
+          <div class="process-step-line"></div>
+        </div>
+        <div class="process-step reveal reveal-delay-3">
+          <p class="process-step-num">04</p>
+          <h3>Suporte Contínuo</h3>
+          <p>Um sistema entregue e abandonado não serve a ninguém. Ficamos disponíveis depois do lançamento.</p>
+          <div class="process-step-line"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ─── DIFERENCIAIS ─── -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Diferenciais</span>
+      <h2>O que nos diferencia.</h2>
+      <p>Enquanto muitas agências vendem promessas, a Laika constrói sistemas que continuam a funcionar depois de nós sairmos.</p>
+    </div>
+    <div class="cards-outer-wrap" style="margin-top:64px;">
+      <div class="cards-bg-card"></div>
+      <div class="diff-grid">
+        <div class="diff-card reveal">
+          <div class="diff-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+          </div>
+          <h3>Rigor Técnico</h3>
+          <p>Não decoramos problemas — resolvemo-los. Cada sistema é desenhado com a mesma precisão que esperaria de um engenheiro, não de um criativo.</p>
+        </div>
+        <div class="diff-card reveal reveal-delay-1">
+          <div class="diff-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+          </div>
+          <h3>Sistemas que Duram</h3>
+          <p>Construímos para durar anos, não para o lançamento. Código limpo, documentado e fácil de manter — inclusive por outra equipa, se for preciso.</p>
+        </div>
+        <div class="diff-card reveal">
+          <div class="diff-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+          </div>
+          <h3>Sem Dependência de Terceiros</h3>
+          <p>Nada de plataformas fechadas nem licenças que prendem o seu negócio a nós. O sistema é seu, o código é seu.</p>
+        </div>
+        <div class="diff-card reveal reveal-delay-1">
+          <div class="diff-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/></svg>
+          </div>
+          <h3>Comunicação Direta</h3>
+          <p>Sem intermediários, sem relatórios genéricos. Fala diretamente com quem está a construir o seu sistema.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ─── TESTEMUNHOS ─── -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:left;">
+      <span class="eyebrow" style="text-align:left;" id="cli-eyebrow-el">Clientes</span>
+      <h2 id="cli-h2-el">O que nossos clientes dizem.</h2>
+      <p id="cli-p-el" style="text-align:left;margin:0;">Resultados reais de empresas que apostaram na estrutura certa para crescer.</p>
+    </div>
+  </div>
+
+  <!-- Carrossel 1 — rola para ESQUERDA -->
+  <div class="tcarousel-wrap">
+    <div class="tcarousel tcarousel-left" id="tcar-left">
+      <!-- 3 cards × 2 (duplicados para loop infinito) -->
+      <div class="testimonial-card tcar-card">
+        <div class="testimonial-avatar">A</div>
+        <p class="testimonial-quote" data-tkey="t0q">«Antes da Laika, nossa taxa de conversão estava em 2,1%. <strong>Depois de 60 dias com o sistema deles, chegamos a 7,4% — mantendo o mesmo volume de tráfego.</strong>»</p>
+        <p class="testimonial-name" data-tkey="t0n">Américo Nhantumbo</p>
+        <p class="testimonial-role" data-tkey="t0r">Fundador · Grupo Alora</p>
+      </div>
+      <div class="testimonial-card tcar-card">
+        <div class="testimonial-avatar">F</div>
+        <p class="testimonial-quote" data-tkey="t1q">«A equipe da Laika não só entregou o site — <strong>construíram um funil completo que hoje representa 40% da nossa receita mensal.</strong> Parece outro nível.»</p>
+        <p class="testimonial-name" data-tkey="t1n">Fátima Sitoe</p>
+        <p class="testimonial-role" data-tkey="t1r">CEO · Clínica Vértice</p>
+      </div>
+      <div class="testimonial-card tcar-card">
+        <div class="testimonial-avatar">C</div>
+        <p class="testimonial-quote" data-tkey="t2q">«Tentei três agências antes. Nenhuma entregou o que prometeu. <strong>Com a Laika, em 45 dias tínhamos ROI positivo e um sistema funcionando de verdade.</strong>»</p>
+        <p class="testimonial-name" data-tkey="t2n">Celestino Macamo</p>
+        <p class="testimonial-role" data-tkey="t2r">Director · TechPay</p>
+      </div>
+      <!-- duplicates -->
+      <div class="testimonial-card tcar-card">
+        <div class="testimonial-avatar">A</div>
+        <p class="testimonial-quote" data-tkey="t0q">«Antes da Laika, nossa taxa de conversão estava em 2,1%. <strong>Depois de 60 dias com o sistema deles, chegamos a 7,4% — mantendo o mesmo volume de tráfego.</strong>»</p>
+        <p class="testimonial-name" data-tkey="t0n">Américo Nhantumbo</p>
+        <p class="testimonial-role" data-tkey="t0r">Fundador · Grupo Alora</p>
+      </div>
+      <div class="testimonial-card tcar-card">
+        <div class="testimonial-avatar">F</div>
+        <p class="testimonial-quote" data-tkey="t1q">«A equipe da Laika não só entregou o site — <strong>construíram um funil completo que hoje representa 40% da nossa receita mensal.</strong> Parece outro nível.»</p>
+        <p class="testimonial-name" data-tkey="t1n">Fátima Sitoe</p>
+        <p class="testimonial-role" data-tkey="t1r">CEO · Clínica Vértice</p>
+      </div>
+      <div class="testimonial-card tcar-card">
+        <div class="testimonial-avatar">C</div>
+        <p class="testimonial-quote" data-tkey="t2q">«Tentei três agências antes. Nenhuma entregou o que prometeu. <strong>Com a Laika, em 45 dias tínhamos ROI positivo e um sistema funcionando de verdade.</strong>»</p>
+        <p class="testimonial-name" data-tkey="t2n">Celestino Macamo</p>
+        <p class="testimonial-role" data-tkey="t2r">Director · TechPay</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carrossel 2 — rola para DIREITA -->
+  <div class="tcarousel-wrap" style="margin-top:2px;">
+    <div class="tcarousel tcarousel-right" id="tcar-right">
+      <div class="testimonial-card tcar-card">
+        <div class="testimonial-avatar">L</div>
+        <p class="testimonial-quote" data-tkey="t3q">«O que mais me impressionou foi a velocidade. <strong>Em três semanas já tínhamos o sistema rodando e os primeiros resultados chegaram antes do esperado.</strong>»</p>
+        <p class="testimonial-name" data-tkey="t3n">Lurdes Cossa</p>
+        <p class="testimonial-role" data-tkey="t3r">Fundadora · Academia Prisma</p>
+      </div>
+      <div class="testimonial-card tcar-card">
+        <div class="testimonial-avatar">H</div>
+        <p class="testimonial-quote" data-tkey="t4q">«Triplicamos o volume de leads qualificados sem aumentar o investimento. <strong>A diferença foi a estrutura — e a Laika Labs sabe fazer isso melhor que ninguém.</strong>»</p>
+        <p class="testimonial-name" data-tkey="t4n">Horácio Bila</p>
+        <p class="testimonial-role" data-tkey="t4r">Sócio · Rede Lumina</p>
+      </div>
+      <div class="testimonial-card tcar-card">
+        <div class="testimonial-avatar">C</div>
+        <p class="testimonial-quote" data-tkey="t5q">«Não esperava tanto em tão pouco tempo. <strong>O sistema de automação que implementaram economiza pelo menos 20 horas da equipe por semana — e vende mais.</strong>»</p>
+        <p class="testimonial-name" data-tkey="t5n">Conceição Muianga</p>
+        <p class="testimonial-role" data-tkey="t5r">CMO · Constru X</p>
+      </div>
+      <!-- duplicates -->
+      <div class="testimonial-card tcar-card">
+        <div class="testimonial-avatar">L</div>
+        <p class="testimonial-quote" data-tkey="t3q">«O que mais me impressionou foi a velocidade. <strong>Em três semanas já tínhamos o sistema rodando e os primeiros resultados chegaram antes do esperado.</strong>»</p>
+        <p class="testimonial-name" data-tkey="t3n">Lurdes Cossa</p>
+        <p class="testimonial-role" data-tkey="t3r">Fundadora · Academia Prisma</p>
+      </div>
+      <div class="testimonial-card tcar-card">
+        <div class="testimonial-avatar">H</div>
+        <p class="testimonial-quote" data-tkey="t4q">«Triplicamos o volume de leads qualificados sem aumentar o investimento. <strong>A diferença foi a estrutura — e a Laika Labs sabe fazer isso melhor que ninguém.</strong>»</p>
+        <p class="testimonial-name" data-tkey="t4n">Horácio Bila</p>
+        <p class="testimonial-role" data-tkey="t4r">Sócio · Rede Lumina</p>
+      </div>
+      <div class="testimonial-card tcar-card">
+        <div class="testimonial-avatar">C</div>
+        <p class="testimonial-quote" data-tkey="t5q">«Não esperava tanto em tão pouco tempo. <strong>O sistema de automação que implementaram economiza pelo menos 20 horas da equipe por semana — e vende mais.</strong>»</p>
+        <p class="testimonial-name" data-tkey="t5n">Conceição Muianga</p>
+        <p class="testimonial-role" data-tkey="t5r">CMO · Constru X</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <p style="font-size:11px;color:rgba(255,255,255,0.2);margin-top:36px;line-height:1.7;text-align:center;font-weight:400">Os depoimentos são de clientes reais do trabalho técnico por trás da Laika, do período em que operava como AK4 Labs. Os resultados refletem experiências individuais e podem variar conforme o mercado, investimento e implementação das estratégias.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ─── FINAL CTA ─── -->
+<section class="final-cta">
+  <div class="final-cta-glass reveal">
+    <span class="final-cta-eyebrow">Vamos construir</span>
+    <h2>Um sistema que <em>funciona por si.</em></h2>
+    <p>Não trabalhamos com todos. Mas se o seu negócio precisa de infraestrutura técnica de verdade, vale a pena conversar.</p>
+    <a href="https://wa.me/258876508691" target="_blank" class="btn-primary" style="font-size:15px;padding:18px 40px;display:inline-flex">
+      <svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Falar no WhatsApp
+    </a>
+  </div>
+</section>
+
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <img src="images/logo.png" alt="Laika" class="footer-logo-img">
+      <p class="footer-tagline">Laika é a consultoria técnica para empresas que precisam de websites, sistemas e software que realmente funcionam — sem complicação desnecessária.</p>
+      <ul class="footer-links">
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#processo">Processo</a></li>
+        <li><a href="portfolio.html">Portfólio</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="https://wa.me/258876508691">Contacto</a></li>
+      </ul>
+      <span class="footer-copy">© 2026 Laika. Todos os direitos reservados.</span>
+    </div>
+  </div>
+  <div class="footer-disclaimer">
+    Este site não é parte do Facebook ou Facebook Inc. Além disso, este site NÃO é endossado pelo Facebook de nenhuma forma. FACEBOOK é uma marca registrada da FACEBOOK, Inc. Os resultados apresentados são exemplos de clientes reais e não constituem garantia de resultados futuros. Seu desempenho pode variar com base no seu setor, investimento, habilidade e dedicação na implementação das estratégias.
+  </div>
+</footer>
+
+
+<!-- ─── SCRIPTS ─── -->
+<script src="js/main.js"></script>
+
+</body>
+</html>
