@@ -10,9 +10,9 @@
   function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
   resize(); window.addEventListener("resize", resize);
   const orbs = [
-    { x: 0.15, y: 0.3,  r: 0.55, speed: 0.00007, color: "#2A1B0C" },
-    { x: 0.85, y: 0.65, r: 0.5,  speed: 0.00005, color: "#4A2F14" },
-    { x: 0.5,  y: 0.5,  r: 0.4,  speed: 0.00004, color: "#1F140A" },
+    { x: 0.15, y: 0.3,  r: 0.55, speed: 0.00007, color: "#171410" },
+    { x: 0.85, y: 0.65, r: 0.5,  speed: 0.00005, color: "#221D17" },
+    { x: 0.5,  y: 0.5,  r: 0.4,  speed: 0.00004, color: "#100D0A" },
   ];
   function draw() {
     ctx.clearRect(0, 0, W, H);
@@ -235,7 +235,7 @@ const T = {
     "fcta-p": "Não trabalhamos com todos. Mas se o seu negócio precisa de infraestrutura técnica de verdade, vale a pena conversar.",
     "fcta-btn": "Falar no WhatsApp",
     "footer-tagline": "Laika é a consultoria técnica para empresas que precisam de websites, sistemas e software que realmente funcionam — sem complicação desnecessária.",
-    "footer-links": ["Serviços","Processo","Sobre","Contacto"],
+    "footer-links": ["Serviços","Processo","Portfólio","Sobre","Contacto"],
   },
 
   en: {
@@ -326,7 +326,7 @@ const T = {
     "fcta-p": "We don't work with everyone. But if your business needs real technical infrastructure, it's worth talking.",
     "fcta-btn": "Chat on WhatsApp",
     "footer-tagline": "Laika is the technical consultancy for companies that need websites, systems and software that actually work — without unnecessary complication.",
-    "footer-links": ["Services","Process","About","Contact"],
+    "footer-links": ["Services","Process","Portfolio","About","Contact"],
   }
 };
 
@@ -522,4 +522,52 @@ function setLang(lang) { applyLang(lang); }
 (function () {
   const saved = localStorage.getItem(LANG_KEY) || "pt";
   applyLang(saved);
+})();
+
+/* ─── FORMULARIO DE CONTACTO ─── */
+(function () {
+  const form = document.getElementById("contact-form");
+  if (!form) return;
+  const WA_NUMBER = "258876508691";
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const data = {
+      name: form.name.value.trim(),
+      business: form.business.value.trim(),
+      email: form.email.value.trim(),
+      whatsapp: form.whatsapp.value.trim(),
+      service: form.service.value,
+      budget: form.budget.value.trim(),
+      message: form.message.value.trim(),
+    };
+
+    // validacao simples com destaque visual dos campos em falta
+    let firstInvalid = null;
+    form.querySelectorAll(".form-field").forEach((field) => field.classList.remove("form-error"));
+    Array.from(form.elements).forEach((el) => {
+      if (el.required && !el.value.trim()) {
+        const field = el.closest(".form-field");
+        if (field) field.classList.add("form-error");
+        if (!firstInvalid) firstInvalid = el;
+      }
+    });
+    if (firstInvalid) { firstInvalid.focus(); return; }
+
+    const lines = [
+      "Novo pedido de proposta — via site Laika",
+      "",
+      "Nome: " + data.name,
+      "Negócio: " + data.business,
+      "Email: " + data.email,
+      "WhatsApp: " + data.whatsapp,
+      "Tipo de projeto: " + data.service,
+    ];
+    if (data.budget) lines.push("Orçamento previsto: " + data.budget);
+    lines.push("", "Proposta / Descrição:", data.message);
+
+    const text = encodeURIComponent(lines.join("\n"));
+    window.open("https://wa.me/" + WA_NUMBER + "?text=" + text, "_blank");
+  });
 })();
