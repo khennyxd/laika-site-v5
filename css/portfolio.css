@@ -100,6 +100,22 @@ a.pf-card:focus-visible::before { width: 100%; }
 /* Cards sem link ainda (ex: "Em construção") — sem estados de link */
 div.pf-card { cursor: default; }
 
+/* ─── PRÉVIA DO SITE (topo do cartão, ocupa a largura toda) ─── */
+.pf-card-preview {
+  margin: -28px -26px 22px;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  background: var(--navy-deep);
+  border-bottom: 1px solid var(--glass-border);
+}
+.pf-card-preview img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: top center;
+  transition: transform 0.6s ease;
+}
+a.pf-card:hover .pf-card-preview img,
+a.pf-card:focus-visible .pf-card-preview img { transform: scale(1.04); }
+
 .pf-card-icon {
   width: 44px; height: 44px;
   border-radius: 10px;
