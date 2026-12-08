@@ -348,7 +348,7 @@ function applyLang(lang) {
   const navAs = document.querySelectorAll('#nav-links-inline a, #nav-links a');
   navAs.forEach(a => {
     const href = (a.getAttribute('href') || '').replace('index.html', '');
-    const idx = ["#servicos","#processo","#diferenciais","portfolio.html","#sobre","https://wa.me/258876508691"].indexOf(href);
+    const idx = ["#servicos","#processo","#diferenciais","portfolio.html","#sobre","https://wa.me/258851157317"].indexOf(href);
     if (idx >= 0 && t.nav[idx]) a.textContent = t.nav[idx];
   });
 
@@ -521,7 +521,7 @@ function setLang(lang) { applyLang(lang); }
 (function () {
   const form = document.getElementById("contact-form");
   if (!form) return;
-  const WA_NUMBER = "258876508691";
+  const WA_NUMBER = "258851157317";
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
