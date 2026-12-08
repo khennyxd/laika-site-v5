@@ -183,8 +183,9 @@ const T = {
     "hero-btn-wa": "Falar no WhatsApp",
     "hero-btn-ghost": "Ver projetos →",
     "hero-meta": "Fundada em 2026 &nbsp;|&nbsp; Sediada em Maputo",
-    "cell-labels": ["Tempo Médio de Entrega","Propriedade do Código","Suporte Pós-Entrega","Projetos Publicados"],
-    "cell-values": ["3-6 semanas","Sua","Incluído","5"],
+    "cell-labels": ["O que construímos","Como trabalhamos","Prazo de entrega","Depois da entrega"],
+    "cell-values": ["Websites e sistemas","4 etapas","14 a 30 dias","Suporte incluído"],
+    "res-values": ["14–30 dias","100%","Incluído"],
     "cell-status": "Ao vivo",
     "cell-trend": "",
     "ticker": ["Rigor","Técnico","Zero","Dependência de Terceiros","100%","Suporte Incluído","Direta","Comunicação","Duráveis","Sistemas","Completa","Documentação"],
@@ -261,8 +262,9 @@ const T = {
     "hero-btn-wa": "Chat on WhatsApp",
     "hero-btn-ghost": "See projects →",
     "hero-meta": "Founded in 2026 &nbsp;|&nbsp; Based in Maputo",
-    "cell-labels": ["Average Delivery Time","Code Ownership","Post-Launch Support","Published Projects"],
-    "cell-values": ["3-6 weeks","Yours","Included","5"],
+    "cell-labels": ["What we build","How we work","Delivery time","After delivery"],
+    "cell-values": ["Websites and systems","4 stages","14 to 30 days","Support included"],
+    "res-values": ["14–30 days","100%","Included"],
     "cell-status": "Live",
     "cell-trend": "",
     "ticker": ["Rigor","Technical","Zero","Third-Party Dependency","100%","Support Included","Direct","Communication","Durable","Systems","Full","Documentation"],
@@ -446,6 +448,7 @@ function applyLang(lang) {
     const d = t["res-cells"][i]; if (!d) return;
     const lbl = cell.querySelector('.number-cell-label'); if (lbl) lbl.textContent = d[0];
     const sub = cell.querySelector('.number-cell-sub'); if (sub) sub.textContent = d[1];
+    const nv = cell.querySelector('.number-cell-value'); if (nv && t["res-values"]) nv.textContent = t["res-values"][i];
   });
   document.querySelectorAll('.section-header').forEach(sh => {
     if (sh.parentElement && sh.parentElement.querySelector('.numbers-grid')) {
