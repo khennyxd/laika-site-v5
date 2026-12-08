@@ -1,5 +1,5 @@
 /* ============================================================
-   LAIKA — Scripts (baseado em AK4 Labs v4.3)
+   LAIKA — Scripts
    ============================================================ */
 
 /* ─── AMBIENT CANVAS ─── */
@@ -10,9 +10,9 @@
   function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
   resize(); window.addEventListener("resize", resize);
   const orbs = [
-    { x: 0.15, y: 0.3,  r: 0.55, speed: 0.00007, color: "#171410" },
-    { x: 0.85, y: 0.65, r: 0.5,  speed: 0.00005, color: "#221D17" },
-    { x: 0.5,  y: 0.5,  r: 0.4,  speed: 0.00004, color: "#100D0A" },
+    { x: 0.15, y: 0.3,  r: 0.55, speed: 0.00007, color: "#1f4b66" },
+    { x: 0.85, y: 0.65, r: 0.5,  speed: 0.00005, color: "#163a50" },
+    { x: 0.5,  y: 0.5,  r: 0.4,  speed: 0.00004, color: "#1b4560" },
   ];
   function draw() {
     ctx.clearRect(0, 0, W, H);
@@ -94,6 +94,34 @@
     ));
   });
 
+  // Teclado (setas, PgUp/PgDn, Espaço, Home/End) — o scroll nativo está desligado
+  window.addEventListener('keydown', function(e) {
+    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var step = 60, page = window.innerHeight * 0.85, handled = true;
+    switch (e.key) {
+      case 'ArrowDown': target += step; break;
+      case 'ArrowUp': target -= step; break;
+      case 'PageDown': target += page; break;
+      case 'PageUp': target -= page; break;
+      case ' ': target += e.shiftKey ? -page : page; break;
+      case 'Home': target = 0; break;
+      case 'End': target = limit(); break;
+      default: handled = false;
+    }
+    if (handled) { e.preventDefault(); target = Math.max(0, Math.min(target, limit())); }
+  });
+
+  // Link com #âncora vindo de outra página (ex.: portfolio.html -> index.html#servicos)
+  window.addEventListener('load', function() {
+    if (!location.hash) return;
+    var dest = document.querySelector(location.hash);
+    if (!dest) return;
+    var wrapRect = wrap.getBoundingClientRect();
+    var destRect = dest.getBoundingClientRect();
+    target = Math.max(0, Math.min(current + destRect.top - wrapRect.top - 72, limit()));
+  });
+
   // Reveal elements baseado em posição real
   function checkReveal() {
     const wrapTop = wrap.getBoundingClientRect().top;
@@ -148,14 +176,15 @@ const LANG_KEY = "laika-lang";
 
 const T = {
   pt: {
-    nav: ["Serviços","Processo","Diferenciais","Sobre","Falar no WhatsApp"],
+    nav: ["Serviços","Processo","Diferenciais","Portfólio","Sobre","Falar no WhatsApp"],
     "hero-eyebrow": "Consultoria técnica",
-    "hero-h1": 'Os sistemas que levam o seu negócio <em class="em-blue">mais longe.</em>',
-    "hero-sub": "A Laika desenha e constrói os sistemas, websites e ferramentas que a sua empresa precisa para operar com mais eficiência — sem complicação técnica desnecessária.",
+    "hero-h1": 'Websites e sistemas que fazem o seu negócio <em class="em-blue">ser levado a sério.</em>',
+    "hero-sub": "A Laika desenha e constrói websites, landing pages e sistemas à medida para empresas em Moçambique — com prazos claros e suporte depois da entrega.",
     "hero-btn-wa": "Falar no WhatsApp",
-    "hero-btn-ghost": "Ver serviços →",
+    "hero-btn-ghost": "Ver projetos →",
     "hero-meta": "Fundada em 2026 &nbsp;|&nbsp; Sediada em Maputo",
-    "cell-labels": ["Tempo Médio de Entrega","Stack","Suporte Pós-Entrega","Dependência de Terceiros"],
+    "cell-labels": ["Tempo Médio de Entrega","Propriedade do Código","Suporte Pós-Entrega","Projetos Publicados"],
+    "cell-values": ["3-6 semanas","Sua","Incluído","5"],
     "cell-status": "Ao vivo",
     "cell-trend": "",
     "ticker": ["Rigor","Técnico","Zero","Dependência de Terceiros","100%","Suporte Incluído","Direta","Comunicação","Duráveis","Sistemas","Completa","Documentação"],
@@ -176,13 +205,16 @@ const T = {
       ["04 — Eficiência","Automação & Integrações","O que hoje é feito manualmente ou em Excel, automatizado e ligado aos outros sistemas que a sua empresa já usa.","Saiba mais →"],
       ["05 — Estratégia","Consultoria de Arquitetura Técnica","Diagnóstico e planeamento antes de construir. Para empresas que precisam de decidir a estrutura certa antes de investir em desenvolvimento.","Saiba mais →"],
     ],
-    "cases-eyebrow": "Cases",
-    "cases-h2": "Projetos que geraram resultado real.",
-    "cases-p": "Alguns dos trabalhos que transformaram operações de negócio em máquinas de crescimento.",
-    "cases-cards": [
-      ["Grupo Alora","Loja de moda com tráfego alto mas conversão abaixo de 2% — funil e páginas sem coerência estratégica.","+127% conversão","MT 2.4M gerado","4.8x ROAS","Tráfego Pago + Landing Pages + Funil de Vendas"],
-      ["TechPay","Plataforma B2B com ciclo de venda longo, sem automação de nutrição e alto custo de aquisição.","-48% CAC","3.1x mais demos","ROI em 38 dias","Funil de Vendas + Tráfego Pago + Website"],
-      ["Clínica Vértice","Clínica de estética com agenda ociosa e dependência total de indicações para aquisição de novos pacientes.","+210 agendamentos/mês","5.2x ROAS","Agenda cheia em 21 dias","Tráfego Pago + Landing Pages + Branding"],
+    "proj-eyebrow": "Projetos",
+    "proj-h2": "Sites e sistemas que já estão no ar.",
+    "proj-p": "Cada projeto nasce com pesquisa de posicionamento e identidade próprias. Abra qualquer um e veja-o a funcionar.",
+    "proj-more": "Ver portfólio completo →",
+    "proj-cards": [
+      ["Turismo","AgeKa","Identidade de concierge de viagens boutique, com motivo de bilhete de destino e ilustrações SVG desenhadas à mão.","Ver projeto"],
+      ["SaaS & Software","Agenda Moz","Plataforma de agendamento para clínicas e salões, com marcação online e lembretes automáticos por SMS.","Ver projeto"],
+      ["Instalação Elétrica","Electro Tech","Site institucional com divisores SVG animados em traço de circuito e paleta extraída do logótipo do cliente.","Ver projeto"],
+      ["Advocacia","ShieldData","Advogados especializados e tecnologia própria para pôr empresas em conformidade com a lei moçambicana.","Ver projeto"],
+      ["SaaS & Software","Klynt","Plataforma de gestão de projetos e colaboração: equipas, funções, tarefas e um marketplace de colaboradores, da ideia à execução.","Ver projeto"],
     ],
     "res-eyebrow": "Compromissos",
     "res-h2": "Sem números inflados. Só o que entregamos de facto.",
@@ -213,23 +245,6 @@ const T = {
       ["Sem Dependência de Terceiros","Nada de plataformas fechadas nem licenças que prendem o seu negócio a nós. O sistema é seu, o código é seu."],
       ["Comunicação Direta","Sem intermediários, sem relatórios genéricos. Fala diretamente com quem está a construir o seu sistema."],
     ],
-    "cli-eyebrow": "Clientes",
-    "cli-h2": "O que nossos clientes dizem.",
-    "cli-p": "Resultados reais de empresas que apostaram na estrutura certa para crescer.",
-    "tkeys": {
-      t0q: '«Antes da AK4 Labs, nossa taxa de conversão estava em 2,1%. <strong>Depois de 60 dias com o sistema deles, chegamos a 7,4% — mantendo o mesmo volume de tráfego.</strong>»',
-      t0n: "Américo Nhantumbo", t0r: "Fundador · Grupo Alora",
-      t1q: '«A equipe da AK4 não só entregou o site — <strong>construíram um funil completo que hoje representa 40% da nossa receita mensal.</strong> Parece outro nível.»',
-      t1n: "Fátima Sitoe", t1r: "CEO · Clínica Vértice",
-      t2q: '«Tentei três agências antes. Nenhuma entregou o que prometeu. <strong>Com a AK4, em 45 dias tínhamos ROI positivo e um sistema funcionando de verdade.</strong>»',
-      t2n: "Celestino Macamo", t2r: "Director · TechPay",
-      t3q: '«O que mais me impressionou foi a velocidade. <strong>Em três semanas já tínhamos o sistema rodando e os primeiros resultados chegaram antes do esperado.</strong>»',
-      t3n: "Lurdes Cossa", t3r: "Fundadora · Academia Prisma",
-      t4q: '«Triplicamos o volume de leads qualificados sem aumentar o investimento. <strong>A diferença foi a estrutura — e a AK4 Labs sabe fazer isso melhor que ninguém.</strong>»',
-      t4n: "Horácio Bila", t4r: "Sócio · Rede Lumina",
-      t5q: '«Não esperava tanto em tão pouco tempo. <strong>O sistema de automação que implementaram economiza pelo menos 20 horas da equipe por semana — e vende mais.</strong>»',
-      t5n: "Conceição Muianga", t5r: "CMO · Constru X",
-    },
     "fcta-eyebrow": "Vamos construir",
     "fcta-h2": "Um sistema que <em>funciona por si.</em>",
     "fcta-p": "Não trabalhamos com todos. Mas se o seu negócio precisa de infraestrutura técnica de verdade, vale a pena conversar.",
@@ -239,14 +254,15 @@ const T = {
   },
 
   en: {
-    nav: ["Services","Process","Differentials","About","Chat on WhatsApp"],
+    nav: ["Services","Process","Differentials","Portfolio","About","Chat on WhatsApp"],
     "hero-eyebrow": "Technical consultancy",
-    "hero-h1": 'The systems that take your business <em class="em-blue">further.</em>',
-    "hero-sub": "Laika designs and builds the systems, websites and tools your company needs to operate more efficiently — without unnecessary technical complication.",
+    "hero-h1": 'Websites and systems that get your business <em class="em-blue">taken seriously.</em>',
+    "hero-sub": "Laika designs and builds websites, landing pages and custom systems for companies in Mozambique — with clear deadlines and support after delivery.",
     "hero-btn-wa": "Chat on WhatsApp",
-    "hero-btn-ghost": "See services →",
+    "hero-btn-ghost": "See projects →",
     "hero-meta": "Founded in 2026 &nbsp;|&nbsp; Based in Maputo",
-    "cell-labels": ["Average Delivery Time","Stack","Post-Launch Support","Third-Party Dependency"],
+    "cell-labels": ["Average Delivery Time","Code Ownership","Post-Launch Support","Published Projects"],
+    "cell-values": ["3-6 weeks","Yours","Included","5"],
     "cell-status": "Live",
     "cell-trend": "",
     "ticker": ["Rigor","Technical","Zero","Third-Party Dependency","100%","Support Included","Direct","Communication","Durable","Systems","Full","Documentation"],
@@ -267,13 +283,16 @@ const T = {
       ["04 — Efficiency","Automation & Integrations","What's done manually or in Excel today, automated and connected to the other systems your company already uses.","Learn more →"],
       ["05 — Strategy","Technical Architecture Consulting","Diagnosis and planning before building. For companies that need to decide the right structure before investing in development.","Learn more →"],
     ],
-    "cases-eyebrow": "Cases",
-    "cases-h2": "Projects that generated real results.",
-    "cases-p": "Some of the work that turned business operations into growth machines.",
-    "cases-cards": [
-      ["Grupo Alora","Fashion store with high traffic but conversion below 2% — funnel and pages lacking strategic coherence.","+127% conversion","MT 2.4M generated","4.8x ROAS","Paid Traffic + Landing Pages + Sales Funnel"],
-      ["TechPay","B2B platform with a long sales cycle, no nurture automation and high acquisition cost.","-48% CAC","3.1x more demos","ROI in 38 days","Sales Funnel + Paid Traffic + Website"],
-      ["Clínica Vértice","Aesthetic clinic with idle schedule and total dependency on referrals for new patient acquisition.","+210 bookings/month","5.2x ROAS","Full schedule in 21 days","Paid Traffic + Landing Pages + Branding"],
+    "proj-eyebrow": "Projects",
+    "proj-h2": "Sites and systems that are already live.",
+    "proj-p": "Every project starts with its own positioning research and identity. Open any of them and see it running.",
+    "proj-more": "See full portfolio →",
+    "proj-cards": [
+      ["Tourism","AgeKa","Boutique travel-concierge identity, with a destination-ticket motif and hand-drawn SVG illustrations.","View project"],
+      ["SaaS & Software","Agenda Moz","Booking platform for clinics and salons, with online scheduling and automatic SMS reminders.","View project"],
+      ["Electrical Installation","Electro Tech","Corporate site with animated circuit-trace SVG dividers and a palette taken from the client's logo.","View project"],
+      ["Legal","ShieldData","Specialised lawyers and in-house technology to bring companies into compliance with Mozambican law.","View project"],
+      ["SaaS & Software","Klynt","Project management and collaboration platform: teams, roles, tasks and a collaborator marketplace, from idea to execution.","View project"],
     ],
     "res-eyebrow": "Commitments",
     "res-h2": "No inflated numbers. Just what we actually deliver.",
@@ -304,23 +323,6 @@ const T = {
       ["No Third-Party Dependency","No locked platforms, no licenses that tie your business to us. The system is yours, the code is yours."],
       ["Direct Communication","No middlemen, no generic reports. You talk directly to whoever is building your system."],
     ],
-    "cli-eyebrow": "Clients",
-    "cli-h2": "What our clients say.",
-    "cli-p": "Real results from companies that bet on the right structure to grow.",
-    "tkeys": {
-      t0q: '«Before AK4 Labs, our conversion rate was 2.1%. <strong>After 60 days with their system, we reached 7.4% — keeping the same traffic volume.</strong>»',
-      t0n: "Américo Nhantumbo", t0r: "Founder · Grupo Alora",
-      t1q: '«The AK4 team didn\'t just deliver the site — <strong>they built a complete funnel that today accounts for 40% of our monthly revenue.</strong> It feels like another level.»',
-      t1n: "Fátima Sitoe", t1r: "CEO · Clínica Vértice",
-      t2q: '«I tried three agencies before. None delivered what they promised. <strong>With AK4, in 45 days we had positive ROI and a system that actually worked.</strong>»',
-      t2n: "Celestino Macamo", t2r: "Director · TechPay",
-      t3q: '«What impressed me most was the speed. <strong>In three weeks we already had the system running and the first results came earlier than expected.</strong>»',
-      t3n: "Lurdes Cossa", t3r: "Founder · Academia Prisma",
-      t4q: '«We tripled our volume of qualified leads without increasing spend. <strong>The difference was the structure — and AK4 Labs knows how to do that better than anyone.</strong>»',
-      t4n: "Horácio Bila", t4r: "Partner · Rede Lumina",
-      t5q: '«I didn\'t expect this much in such a short time. <strong>The automation system they implemented saves at least 20 team-hours a week — and sells more.</strong>»',
-      t5n: "Conceição Muianga", t5r: "CMO · Constru X",
-    },
     "fcta-eyebrow": "Let's build",
     "fcta-h2": "A system that <em>works on its own.</em>",
     "fcta-p": "We don't work with everyone. But if your business needs real technical infrastructure, it's worth talking.",
@@ -333,8 +335,10 @@ const T = {
 function applyLang(lang) {
   const t = T[lang]; if (!t) return;
   localStorage.setItem(LANG_KEY, lang);
-  document.getElementById("lang-pt").classList.toggle("active", lang === "pt");
-  document.getElementById("lang-en").classList.toggle("active", lang === "en");
+  const btnPt = document.getElementById("lang-pt"), btnEn = document.getElementById("lang-en");
+  if (btnPt) btnPt.classList.toggle("active", lang === "pt");
+  if (btnEn) btnEn.classList.toggle("active", lang === "en");
+  document.documentElement.lang = lang === "pt" ? "pt-PT" : "en";
 
   /* helper */
   function txt(sel, val) { document.querySelectorAll(sel).forEach(el => el.textContent = val); }
@@ -342,11 +346,9 @@ function applyLang(lang) {
 
   /* NAV — inline links */
   const navAs = document.querySelectorAll('#nav-links-inline a, #nav-links a');
-  /* deduplicate by href */
-  const seen = {}; navAs.forEach(a => {
-    const href = a.getAttribute('href');
-    if (seen[href]) return; seen[href] = true;
-    const idx = ["#servicos","#processo","#diferenciais","#sobre","https://wa.me/5511999999999"].indexOf(href);
+  navAs.forEach(a => {
+    const href = (a.getAttribute('href') || '').replace('index.html', '');
+    const idx = ["#servicos","#processo","#diferenciais","portfolio.html","#sobre","https://wa.me/258876508691"].indexOf(href);
     if (idx >= 0 && t.nav[idx]) a.textContent = t.nav[idx];
   });
 
@@ -369,6 +371,8 @@ function applyLang(lang) {
   document.querySelectorAll('.hero-img-cell').forEach((cell, i) => {
     const lbl = cell.querySelector('.cell-label');
     if (lbl && t["cell-labels"][i]) lbl.textContent = t["cell-labels"][i];
+    const val = cell.querySelector('.cell-value');
+    if (val && t["cell-values"] && t["cell-values"][i]) val.textContent = t["cell-values"][i];
   });
   const statusEl = document.querySelector('.cell-status');
   if (statusEl) { const pulse = statusEl.querySelector('.cell-pulse'); statusEl.innerHTML = ''; if (pulse) statusEl.appendChild(pulse); statusEl.appendChild(document.createTextNode(' ' + t["cell-status"])); }
@@ -418,25 +422,23 @@ function applyLang(lang) {
     });
   }
 
-  /* CASES */
-  const cSec = document.getElementById('cases');
-  if (cSec) {
-    const sh = cSec.querySelector('.section-header');
+  /* PROJETOS */
+  const pjSec = document.getElementById('projetos');
+  if (pjSec) {
+    const sh = pjSec.querySelector('.section-header');
     if (sh) {
-      const ey = sh.querySelector('.eyebrow'); if (ey) ey.textContent = t["cases-eyebrow"];
-      const h2 = sh.querySelector('h2'); if (h2) h2.textContent = t["cases-h2"];
-      const p = sh.querySelector('p'); if (p) p.textContent = t["cases-p"];
+      const ey = sh.querySelector('.eyebrow'); if (ey) ey.textContent = t["proj-eyebrow"];
+      const h2 = sh.querySelector('h2'); if (h2) h2.textContent = t["proj-h2"];
+      const p = sh.querySelector('p'); if (p) p.textContent = t["proj-p"];
     }
-    cSec.querySelectorAll('.case-card').forEach((card, i) => {
-      const d = t["cases-cards"][i]; if (!d) return;
-      const h3 = card.querySelector('h3'); if (h3) h3.textContent = d[0];
-      const ps = card.querySelectorAll('p'); if (ps[0]) ps[0].textContent = d[1];
-      card.querySelectorAll('.case-metric').forEach((m, mi) => {
-        const svg = m.querySelector('svg'); m.innerHTML = ''; if (svg) m.appendChild(svg);
-        m.appendChild(document.createTextNode(d[2 + mi] || ''));
-      });
-      const serv = card.querySelector('.case-services'); if (serv) serv.textContent = d[5];
+    pjSec.querySelectorAll('.project-card').forEach((card, i) => {
+      const d = t["proj-cards"][i]; if (!d) return;
+      card.querySelector('.project-cat').textContent = d[0];
+      card.querySelector('h3').textContent = d[1];
+      card.querySelector('p').textContent = d[2];
+      card.querySelector('.project-link span').textContent = d[3];
     });
+    const more = pjSec.querySelector('.projects-more a'); if (more) more.textContent = t["proj-more"];
   }
 
   /* RESULTADOS */
@@ -489,19 +491,6 @@ function applyLang(lang) {
     }
   });
 
-  /* CLIENTES header */
-  const cliEy = document.getElementById('cli-eyebrow-el'); if (cliEy) cliEy.textContent = t["cli-eyebrow"];
-  const cliH2 = document.getElementById('cli-h2-el'); if (cliH2) cliH2.textContent = t["cli-h2"];
-  const cliP = document.getElementById('cli-p-el'); if (cliP) cliP.textContent = t["cli-p"];
-
-  /* TESTEMUNHOS — via data-tkey */
-  document.querySelectorAll('[data-tkey]').forEach(el => {
-    const key = el.getAttribute('data-tkey');
-    const val = t.tkeys[key]; if (!val) return;
-    if (key.endsWith('q')) el.innerHTML = val;
-    else el.textContent = val;
-  });
-
   /* FINAL CTA */
   const fcta = document.querySelector('.final-cta-glass');
   if (fcta) {
@@ -512,15 +501,19 @@ function applyLang(lang) {
 
   /* FOOTER */
   const ftag = document.querySelector('.footer-tagline'); if (ftag) ftag.textContent = t["footer-tagline"];
-  document.querySelectorAll('.footer-links a').forEach((a, i) => {
-    if (t["footer-links"][i]) a.textContent = t["footer-links"][i];
+  const footMap = { "#servicos": 0, "#processo": 1, "portfolio.html": 2, "#sobre": 3, "#contacto": 4 };
+  document.querySelectorAll('.footer-links a').forEach(a => {
+    const key = (a.getAttribute('href') || '').replace('index.html', '');
+    const i = footMap[key];
+    if (i !== undefined && t["footer-links"][i]) a.textContent = t["footer-links"][i];
   });
 }
 
 function setLang(lang) { applyLang(lang); }
 
 (function () {
-  const saved = localStorage.getItem(LANG_KEY) || "pt";
+  const hasToggle = !!document.getElementById("lang-pt");
+  const saved = hasToggle ? (localStorage.getItem(LANG_KEY) || "pt") : "pt";
   applyLang(saved);
 })();
 

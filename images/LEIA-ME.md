@@ -1,4 +1,4 @@
-# Pasta de Imagens — AK4 Labs
+# Pasta de Imagens — Laika Labs
 
 Coloca aqui todas as imagens do site.
 
@@ -16,10 +16,10 @@ Coloca aqui todas as imagens do site.
 ### Logo (navbar e footer)
 ```html
 <!-- Substitui o placeholder na navbar -->
-<img src="images/logo.png" alt="AK4 Labs" class="nav-logo-img">
+<img src="images/logo.png" alt="Laika Labs" class="nav-logo-img">
 
 <!-- Substitui no footer -->
-<img src="images/logo.png" alt="AK4 Labs" class="footer-logo-img">
+<img src="images/logo.png" alt="Laika Labs" class="footer-logo-img">
 ```
 
 ### Hero (lado direito — grelha de 4 células)

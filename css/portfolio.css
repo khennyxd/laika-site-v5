@@ -1,7 +1,7 @@
 /* ============================================================
-   AK4 LABS — Portfólio (página dedicada)
-   Estende styles.css. Mesma linguagem visual: Poppins, azul de
-   marca, cards em glass sobre fundo escuro.
+   LAIKA — Portfólio (página dedicada)
+   Estende styles.css e usa as mesmas variáveis de paleta
+   (navy #0f293a · branco · detalhe #e08838).
    ============================================================ */
 
 .portfolio-page { padding-top: 96px; padding-bottom: 40px; }
@@ -21,13 +21,13 @@
   gap: 8px;
   font-size: 13px;
   font-weight: 500;
-  color: #c8cdd4;
+  color: var(--text-2);
   text-decoration: none;
   letter-spacing: 0.02em;
   transition: color 0.25s ease;
 }
 .pf-back svg { width: 15px; height: 15px; flex-shrink: 0; }
-.pf-back:hover { color: #ffffff; }
+.pf-back:hover { color: var(--accent); }
 
 /* ─── CABEÇALHO ─── */
 .pf-header {
@@ -47,14 +47,11 @@
 }
 .pf-header h1 em {
   font-style: normal;
-  background: var(--silver-grad-diag);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
 }
 .pf-header p {
   font-size: 15px;
-  color: #c8cdd4;
+  color: var(--text-2);
   line-height: 1.75;
   font-weight: 300;
   max-width: 480px;
@@ -96,7 +93,7 @@
 /* Cards clicáveis (com link publicado) */
 a.pf-card { cursor: pointer; }
 a.pf-card:hover,
-a.pf-card:focus-visible { background: rgba(34,29,23,0.45); border-color: rgba(224,136,56,0.32); transform: translateY(-2px); }
+a.pf-card:focus-visible { background: rgba(31,75,102,0.55); border-color: rgba(224,136,56,0.4); transform: translateY(-2px); }
 a.pf-card:hover::before,
 a.pf-card:focus-visible::before { width: 100%; }
 
@@ -132,7 +129,7 @@ div.pf-card { cursor: default; }
 }
 .pf-card p {
   font-size: 13.5px;
-  color: #c8cdd4;
+  color: var(--text-2);
   line-height: 1.72;
   font-weight: 300;
   margin: 0 0 18px;
@@ -143,7 +140,7 @@ div.pf-card { cursor: default; }
 .pf-tag {
   font-size: 11px;
   font-weight: 500;
-  color: #c8cdd4;
+  color: var(--text-2);
   background: rgba(255,255,255,0.05);
   border: 1px solid var(--glass-border);
   border-radius: 20px;
@@ -179,19 +176,12 @@ a.pf-card:hover .pf-card-link svg { transform: translate(2px,-2px); }
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #f0b429;
-  background: rgba(240,180,41,0.1);
-  border: 1px solid rgba(240,180,41,0.28);
+  color: var(--accent);
+  background: rgba(224,136,56,0.12);
+  border: 1px solid rgba(224,136,56,0.32);
   border-radius: 20px;
   padding: 4px 10px;
 }
-
-/* ─── LIGHT MODE (caso o toggle global seja ativado futuramente) ─── */
-body.light-mode .pf-back { color: var(--text-secondary); }
-body.light-mode .pf-card { background: var(--card-bg); border-color: var(--card-border); }
-body.light-mode .pf-card h3 { color: var(--text-primary); }
-body.light-mode .pf-card-icon { background: rgba(0,0,0,0.04); border-color: var(--card-border); }
-body.light-mode .pf-card-icon svg { stroke: var(--text-primary); }
 
 /* ─── RESPONSIVO ─── */
 @media (max-width: 1024px) {
